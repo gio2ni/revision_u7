@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Site de révision interactif BTS SIO SLAM U7 Cybersécurité - Session 2025">
+<title>Révision BTS SIO SLAM — U7 Cybersécurité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* ========== RESET ET BASE ========== */
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Empêche le scroll horizontal global */
+    overflow-x: hidden;
+  }
+
+  :root {
+    --bg: #0a0e1a;
+    --bg-card: #131826;
+    --bg-card-hover: #1a2030;
+    --border: #2a3447;
+    --text: #e4e9f2;
+    --text-dim: #8b95a8;
+    --accent: #00ffc6;
+    --accent-2: #ff3d7f;
+    --accent-3: #ffd166;
+    --code-bg: #0d1117;
+    --shadow-glow: 0 0 40px rgba(0, 255, 198, 0.15);
+    /* Safe areas iOS */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(0, 255, 198, 0.08), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(255, 61, 127, 0.06), transparent 50%);
+    background-attachment: fixed;
+    /* Pour les écrans avec encoche */
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* Grid pattern - désactivé sur mobile pour la perf */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(42, 52, 71, 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42, 52, 71, 0.3) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* Désactiver le pattern sur petits écrans pour fluidité */
+  @media (max-width: 600px) {
+    body::before { display: none; }
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    padding-top: max(clamp(1rem, 4vw, 2rem), var(--safe-top));
+    padding-bottom: max(clamp(1rem, 4vw, 2rem), var(--safe-bottom));
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ========== HEADER ========== */
+  header {
+    padding: clamp(1.5rem, 5vw, 3rem) 0 clamp(1.5rem, 4vw, 2rem);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.65rem, 2vw, 0.75rem);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.75rem, 7vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  h1 .highlight {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .header-subtitle {
+    color: var(--text-dim);
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    max-width: 700px;
+  }
+
+  .session-info {
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    color: var(--text-dim);
+  }
+
+  /* ========== NAVIGATION ========== */
+  /* Wrapper pour gérer le sticky + scroll horizontal mobile */
+  .nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding-top: 0.5rem;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+    background: linear-gradient(to bottom, var(--bg) 80%, transparent);
+  }
+
+  nav.tabs {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    /* Scroll horizontal sur petit écran */
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  nav.tabs::-webkit-scrollbar { display: none; }
+
+  nav.tabs button {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    padding: 0.7rem 1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    min-height: 44px; /* Apple HIG / Material : zone tactile minimale */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Sur grands écrans, les boutons remplissent */
+  @media (min-width: 768px) {
+    nav.tabs {
+      overflow-x: visible;
+      flex-wrap: wrap;
+    }
+    nav.tabs button {
+      flex: 1;
+      min-width: 120px;
+    }
+  }
+
+  nav.tabs button:hover {
+    color: var(--text);
+    background: var(--bg-card-hover);
+  }
+
+  nav.tabs button:active {
+    transform: scale(0.97);
+  }
+
+  nav.tabs button.active {
+    color: var(--bg);
+    background: var(--accent);
+    font-weight: 700;
+  }
+
+  nav.tabs button .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-right: 0.3rem;
+  }
+
+  /* ========== SECTIONS ========== */
+  .section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin-bottom: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.4rem, 4.5vw, 2rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    flex-wrap: wrap;
+  }
+
+  .section-header h2 .icon {
+    width: clamp(40px, 10vw, 50px);
+    height: clamp(40px, 10vw, 50px);
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: var(--accent);
+    box-shadow: var(--shadow-glow);
+    flex-shrink: 0;
+  }
+
+  .section-header p {
+    color: var(--text-dim);
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+  }
+
+  .points-badge {
+    display: inline-block;
+    background: var(--accent-3);
+    color: var(--bg);
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    font-weight: 700;
+  }
+
+  /* ========== CARDS ========== */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+  }
+
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.05rem, 3vw, 1.3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .card h3::before {
+    content: '▸';
+    color: var(--accent-2);
+    flex-shrink: 0;
+  }
+
+  .card h4 {
+    font-weight: 600;
+    margin: 1rem 0 0.5rem;
+    color: var(--text);
+    font-size: clamp(0.95rem, 2.5vw, 1rem);
+  }
+
+  .card p {
+    margin-bottom: 0.8rem;
+    color: var(--text);
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
+  }
+
+  .card ul, .card ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card li {
+    margin-bottom: 0.4rem;
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
+  }
+
+  .card strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ========== CODE ========== */
+  pre, code {
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+  }
+
+  code:not(pre code) {
+    background: var(--code-bg);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    word-break: break-word;
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: clamp(0.8rem, 2.5vw, 1.2rem);
+    border-radius: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: clamp(0.75rem, 2vw, 0.85rem);
+    margin: 1rem 0;
+    line-height: 1.5;
+    /* Garde le scroll si vraiment trop long, mais préserve la structure */
+    white-space: pre;
+    word-wrap: normal;
+  }
+
+  /* Sur mobile, autorise le wrap si le code est trop large */
+  @media (max-width: 480px) {
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    border: none;
+    color: var(--text);
+  }
+
+  /* Coloration syntaxique */
+  .kw { color: #ff79c6; }
+  .str { color: #f1fa8c; }
+  .com { color: #6272a4; font-style: italic; }
+  .fn { color: #50fa7b; }
+  .ty { color: #8be9fd; }
+  .nb { color: #bd93f9; }
+
+  /* ========== Q&A ========== */
+  .qa {
+    margin: clamp(1rem, 3vw, 1.5rem) 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .qa-question {
+    padding: clamp(0.8rem, 2.5vw, 1rem) clamp(0.9rem, 3vw, 1.2rem);
+    background: linear-gradient(135deg, rgba(0, 255, 198, 0.08), rgba(255, 61, 127, 0.04));
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    transition: background 0.3s ease;
+    min-height: 56px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .qa-question:active {
+    background: linear-gradient(135deg, rgba(0, 255, 198, 0.15), rgba(255, 61, 127, 0.08));
+  }
+
+  @media (hover: hover) {
+    .qa-question:hover {
+      background: linear-gradient(135deg, rgba(0, 255, 198, 0.12), rgba(255, 61, 127, 0.06));
+    }
+  }
+
+  .qa-question-text {
+    font-weight: 600;
+    flex: 1;
+    font-size: clamp(0.85rem, 2.3vw, 1rem);
+    line-height: 1.4;
+  }
+
+  .qa-question-text .q-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.65rem, 1.8vw, 0.75rem);
+    color: var(--accent);
+    background: rgba(0, 255, 198, 0.1);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .qa-toggle {
+    background: var(--accent);
+    color: var(--bg);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .qa.open .qa-toggle {
+    transform: rotate(45deg);
+  }
+
+  .qa-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+
+  .qa.open .qa-answer {
+    max-height: 6000px;
+  }
+
+  .qa-answer-content {
+    padding: clamp(0.9rem, 3vw, 1.2rem);
+  }
+
+  .qa-answer-content p {
+    margin-bottom: 0.7rem;
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
+  }
+
+  .qa-answer-content ul, .qa-answer-content ol {
+    padding-left: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .qa-answer-content li {
+    margin-bottom: 0.4rem;
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
+  }
+
+  .qa-answer-content strong {
+    color: var(--accent);
+  }
+
+  /* ========== CALLOUTS ========== */
+  .callout {
+    padding: clamp(0.8rem, 2.5vw, 1rem) clamp(0.9rem, 3vw, 1.2rem);
+    border-radius: 8px;
+    margin: 1rem 0;
+    border-left: 4px solid;
+    background: var(--bg-card);
+  }
+
+  .callout-tip {
+    border-color: var(--accent);
+    background: rgba(0, 255, 198, 0.05);
+  }
+
+  .callout-warning {
+    border-color: var(--accent-3);
+    background: rgba(255, 209, 102, 0.05);
+  }
+
+  .callout-danger {
+    border-color: var(--accent-2);
+    background: rgba(255, 61, 127, 0.05);
+  }
+
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+  }
+
+  .callout-tip .callout-title { color: var(--accent); }
+  .callout-warning .callout-title { color: var(--accent-3); }
+  .callout-danger .callout-title { color: var(--accent-2); }
+
+  .callout p {
+    font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+  }
+
+  .callout ul {
+    font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+  }
+
+  /* ========== TABLES ========== */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1rem 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 100%;
+  }
+
+  th, td {
+    padding: clamp(0.5rem, 2vw, 0.8rem) clamp(0.6rem, 2vw, 1rem);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+  }
+
+  th {
+    background: rgba(0, 255, 198, 0.08);
+    color: var(--accent);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  @media (hover: hover) {
+    tr:hover { background: rgba(255, 255, 255, 0.02); }
+  }
+
+  /* ========== QUIZ ========== */
+  .quiz {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    margin: clamp(1rem, 3vw, 1.5rem) 0;
+  }
+
+  .quiz-title {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--accent-2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  }
+
+  .quiz p {
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+
+  .quiz-option {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: clamp(0.7rem, 2.5vw, 0.8rem) clamp(0.9rem, 2.5vw, 1rem);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+    font-size: clamp(0.85rem, 2.3vw, 0.95rem);
+    min-height: 48px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .quiz-option:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) {
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+  }
+
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-option.correct {
+    border-color: var(--accent);
+    background: rgba(0, 255, 198, 0.15);
+    color: var(--accent);
+  }
+
+  .quiz-option.wrong {
+    border-color: var(--accent-2);
+    background: rgba(255, 61, 127, 0.15);
+    color: var(--accent-2);
+  }
+
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    display: none;
+    font-size: clamp(0.85rem, 2.3vw, 0.9rem);
+  }
+
+  .quiz-feedback.show { display: block; }
+
+  /* ========== KEY POINTS ========== */
+  .key-points {
+    background: linear-gradient(135deg, rgba(0, 255, 198, 0.08), rgba(255, 61, 127, 0.04));
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    margin: clamp(1.5rem, 4vw, 2rem) 0;
+  }
+
+  .key-points h3 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-size: clamp(1.05rem, 3vw, 1.2rem);
+  }
+
+  .key-points ol, .key-points ul {
+    padding-left: 1.3rem;
+  }
+
+  .key-points li {
+    margin-bottom: 0.4rem;
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
+  }
+
+  .key-points p {
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
+    margin-bottom: 0.8rem;
+  }
+
+  /* ========== DICP GRID ========== */
+  .dicp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.6rem, 2vw, 1rem);
+    margin: 1rem 0;
+  }
+
+  @media (min-width: 600px) {
+    .dicp-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .dicp-card {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: clamp(0.7rem, 2.5vw, 1rem);
+    text-align: center;
+  }
+
+  .dicp-card .letter {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    line-height: 1;
+  }
+
+  .dicp-card .name {
+    font-weight: 700;
+    margin: 0.3rem 0;
+    font-size: clamp(0.85rem, 2.3vw, 1rem);
+  }
+
+  .dicp-card .desc {
+    color: var(--text-dim);
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    margin-top: clamp(2rem, 6vw, 4rem);
+    padding: clamp(1.5rem, 4vw, 2rem) 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-dim);
+    font-size: clamp(0.75rem, 2vw, 0.85rem);
+  }
+
+  footer p { margin-bottom: 0.5rem; }
+  footer .heart { color: var(--accent-2); }
+
+  /* ========== SCROLL TOP BUTTON ========== */
+  .scroll-top {
+    position: fixed;
+    bottom: calc(1rem + var(--safe-bottom));
+    right: calc(1rem + var(--safe-right));
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0, 255, 198, 0.4);
+    z-index: 90;
+    transition: transform 0.2s ease, opacity 0.3s ease;
+    touch-action: manipulation;
+  }
+
+  .scroll-top.visible { display: flex; }
+  .scroll-top:active { transform: scale(0.9); }
+
+  /* ========== SCROLLBAR (desktop) ========== */
+  @media (hover: hover) {
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  }
+
+  /* ========== PRINT FRIENDLY ========== */
+  @media print {
+    body { background: white; color: black; }
+    body::before { display: none; }
+    .qa-answer { max-height: none !important; }
+    .qa { break-inside: avoid; }
+    .card { break-inside: avoid; }
+    .nav-wrapper, .scroll-top { display: none !important; }
+    .section { display: block !important; page-break-before: always; }
+    .section:first-of-type { page-break-before: auto; }
+    h1, h2, h3, h4 { color: black !important; }
+    .highlight { -webkit-text-fill-color: black !important; color: black !important; }
+    pre { border: 1px solid #ccc; background: #f5f5f5; color: black; }
+    .card, .qa, .quiz, .key-points, .callout { border: 1px solid #ccc; background: white !important; }
+    a { color: black; text-decoration: underline; }
+  }
+
+  /* ========== REDUCED MOTION (accessibilité) ========== */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="header-badge">⚡ Révision Express — Veille d'examen</div>
+    <h1>BTS SIO SLAM<br><span class="highlight">U7 Cybersécurité</span></h1>
+    <p class="header-subtitle">Site de révision interactif basé sur le sujet Session 2025 — Casterman / BDPro. Toutes les notions clés, exercices et corrections pour cartonner demain.</p>
+    <div class="session-info">📅 Durée : 4h • Coefficient : 4 • Total : 80 points</div>
+  </header>
+
+  <div class="nav-wrapper">
+    <nav class="tabs" role="tablist" aria-label="Navigation par dossier">
+      <button class="tab-btn active" data-target="overview" role="tab" aria-selected="true"><span class="num">00</span>Vue d'ensemble</button>
+      <button class="tab-btn" data-target="dossier-a" role="tab"><span class="num">A</span>Analyse risques</button>
+      <button class="tab-btn" data-target="dossier-b" role="tab"><span class="num">B</span>Sécurisation</button>
+      <button class="tab-btn" data-target="dossier-c" role="tab"><span class="num">C</span>Droits &amp; Logs</button>
+      <button class="tab-btn" data-target="dossier-d" role="tab"><span class="num">D</span>API REST</button>
+      <button class="tab-btn" data-target="memo" role="tab"><span class="num">★</span>Mémo final</button>
+    </nav>
+  </div>
+
+  <!-- ========== VUE D'ENSEMBLE ========== -->
+  <section id="overview" class="section active" role="tabpanel">
+    <div class="section-header">
+      <h2><span class="icon">⚡</span> Vue d'ensemble du sujet</h2>
+      <p>Contexte : Maison d'édition <strong>Casterman</strong> (Tintin, Martine...) qui utilise le progiciel <strong>BDPro</strong>, développé par l'ESN <strong>ESNEdiPro</strong>. Tu es développeur chez l'ESN, et tu dois renforcer la sécurité.</p>
+    </div>
+
+    <div class="card">
+      <h3>Répartition des points par dossier</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Dossier</th><th>Thème</th><th>Points</th><th>Diff.</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>Atelier d'analyse des risques</td><td>15 pts</td><td>⭐⭐</td></tr>
+            <tr><td><strong>B</strong></td><td>Sécurisation du progiciel BDPro</td><td>26 pts</td><td>⭐⭐⭐</td></tr>
+            <tr><td><strong>C</strong></td><td>Gestion des droits et accès BDD</td><td>23 pts</td><td>⭐⭐⭐⭐</td></tr>
+            <tr><td><strong>D</strong></td><td>Mise en ligne et gestion des accès</td><td>16 pts</td><td>⭐⭐⭐</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="key-points">
+      <h3>🎯 Les 10 notions absolument à maîtriser</h3>
+      <ol>
+        <li><strong>DICP</strong> — Disponibilité, Intégrité, Confidentialité, Preuve</li>
+        <li><strong>Hash vs Chiffrement</strong> — quelle solution pour les mots de passe</li>
+        <li><strong>Triggers SQL</strong> — lire, comprendre, corriger</li>
+        <li><strong>Signature électronique GPG</strong> — intérêt (intégrité + authenticité)</li>
+        <li><strong>RGPD</strong> — qui prévenir en cas de violation, où la consigner</li>
+        <li><strong>Rançongiciel</strong> — impacts + mesures de protection</li>
+        <li><strong>POO Java</strong> — parcours de liste, méthodes booléennes</li>
+        <li><strong>Requêtes SQL avancées</strong> — GROUP BY, HAVING, COUNT</li>
+        <li><strong>API REST</strong> — verbes HTTP, codes de statut, sécurité</li>
+        <li><strong>Mot de passe oublié</strong> — bonnes pratiques</li>
+      </ol>
+    </div>
+
+    <div class="callout callout-tip">
+      <div class="callout-title">💡 Stratégie le jour J</div>
+      <ul>
+        <li><strong>Lis tout le sujet</strong> en 10 min avant de commencer</li>
+        <li>Commence par les questions où tu es <strong>le plus à l'aise</strong></li>
+        <li>Sur le code : <strong>écris d'abord en pseudo-code</strong>, puis traduis</li>
+        <li>Justifie TOUJOURS tes réponses, même quand ça paraît évident</li>
+        <li>Gère ton temps : ~3 min par point</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== DOSSIER A ========== -->
+  <section id="dossier-a" class="section" role="tabpanel">
+    <div class="section-header">
+      <h2><span class="icon">A</span> Analyse des risques <span class="points-badge">15 pts</span></h2>
+      <p>Évaluer les besoins de sécurité, gérer le risque rançongiciel, respecter le RGPD.</p>
+    </div>
+
+    <div class="card">
+      <h3>Notion centrale : le DICP</h3>
+      <p>Pour chaque besoin métier (récit utilisateur), on évalue 4 critères de sécurité :</p>
+      <div class="dicp-grid">
+        <div class="dicp-card">
+          <div class="letter">D</div>
+          <div class="name">Disponibilité</div>
+          <div class="desc">L'info est accessible quand on en a besoin</div>
+        </div>
+        <div class="dicp-card">
+          <div class="letter">I</div>
+          <div class="name">Intégrité</div>
+          <div class="desc">L'info n'a pas été altérée</div>
+        </div>
+        <div class="dicp-card">
+          <div class="letter">C</div>
+          <div class="name">Confidentialité</div>
+          <div class="desc">Seules les personnes autorisées y accèdent</div>
+        </div>
+        <div class="dicp-card">
+          <div class="letter">P</div>
+          <div class="name">Preuve</div>
+          <div class="desc">On peut prouver qui a fait quoi</div>
+        </div>
+      </div>
+      <div class="callout callout-tip">
+        <div class="callout-title">💡 Astuce pour justifier un niveau</div>
+        <p>Pose-toi : <em>« Que se passe-t-il si ce critère N'est PAS respecté ? »</em>
+        Si l'impact est grave → <strong>important (**)</strong>. Si limité → <strong>modéré (*)</strong>. Si on s'en fiche → <strong>sans objet (-)</strong>.</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q A1.1.a</span> Justifier le niveau de <strong>confidentialité</strong> du récit 1.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>Niveau ** (important).</p>
+        <p><strong>Justification :</strong> Le contrat passé avec un auteur contient des informations <strong>sensibles</strong> : montants des droits d'auteur, conditions financières, données personnelles de l'auteur. Une fuite causerait :</p>
+        <ul>
+          <li>un préjudice à l'auteur (vie privée)</li>
+          <li>un préjudice commercial à Casterman (concurrents au courant des conditions)</li>
+          <li>un risque juridique (RGPD, secret des affaires)</li>
+        </ul>
+        <p>👉 D'où la nécessité d'un niveau de confidentialité <strong>important</strong>.</p>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q A1.1.b</span> Justifier le niveau <strong>d'intégrité</strong> du récit 3.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>Niveau ** (important).</p>
+        <p><strong>Justification :</strong> Le PDF envoyé à l'imprimeur est la <strong>version finale qui sera imprimée en masse</strong>. Si le fichier est altéré entre l'envoi et la réception :</p>
+        <ul>
+          <li>l'imprimeur va imprimer une version <strong>incorrecte</strong></li>
+          <li>Casterman perd l'intégralité d'un tirage (perte financière énorme)</li>
+          <li>atteinte à la qualité et à la réputation</li>
+        </ul>
+        <p>👉 L'intégrité du fichier est <strong>critique</strong>.</p>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q A1.1.c</span> Différence de niveau <strong>preuve</strong> entre récits 2 et 3.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Récit 2 : Preuve = -</strong> (sans objet)</p>
+        <p>Un assistant qui consulte une BD = simple lecture, action sans impact, pas besoin de garder une trace prouvable.</p>
+        <p><strong>Récit 3 : Preuve = **</strong> (important)</p>
+        <p>L'envoi du PDF final engage la responsabilité de Casterman et de l'éditeur. Il faut <strong>pouvoir prouver</strong> :</p>
+        <ul>
+          <li>quelle version a été envoyée</li>
+          <li>qui l'a envoyée</li>
+          <li>quand elle a été envoyée</li>
+        </ul>
+        <p>En cas de litige, on doit avoir une <strong>traçabilité</strong> (d'où la signature électronique).</p>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3>Le rançongiciel (ransomware)</h3>
+      <p>Logiciel malveillant qui <strong>chiffre les données</strong> de la victime et exige une <strong>rançon</strong>.</p>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q A2.1</span> <strong>Deux impacts</strong> d'une attaque par rançongiciel.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>En citer 2 parmi :</p>
+        <ul>
+          <li><strong>Indisponibilité du SI</strong> : fichiers et BDD chiffrés, BDPro à l'arrêt, activité bloquée.</li>
+          <li><strong>Perte de données</strong> : si pas de sauvegarde, perte définitive.</li>
+          <li><strong>Fuite de données</strong> (double extorsion) : les attaquants exfiltrent avant de chiffrer.</li>
+          <li><strong>Coût financier</strong> : rançon, remise en service, pertes d'exploitation.</li>
+          <li><strong>Atteinte à l'image</strong> : perte de confiance des auteurs, partenaires, libraires.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q A2.2</span> <strong>Trois mesures techniques</strong> contre les rançongiciels.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>En citer 3 parmi :</p>
+        <ul>
+          <li><strong>Sauvegardes régulières</strong> (règle 3-2-1 : 3 copies, 2 supports, 1 hors-site), <strong>déconnectées du réseau</strong>.</li>
+          <li><strong>Antivirus / EDR</strong> à jour.</li>
+          <li><strong>Pare-feu</strong> bien configuré.</li>
+          <li><strong>Mises à jour</strong> de sécurité (OS, applis).</li>
+          <li><strong>Filtrage des courriels</strong> (anti-spam, anti-phishing).</li>
+          <li><strong>Cloisonnement du réseau</strong> (VLAN).</li>
+          <li><strong>Moindre privilège</strong> : droits limités au strict nécessaire.</li>
+          <li><strong>MFA</strong> (authentification multi-facteurs).</li>
+        </ul>
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Piège classique</div>
+          <p>Une mesure <strong>organisationnelle</strong> (formation) ≠ mesure <strong>technique</strong>. Lis bien !</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3>RGPD — Violation de données</h3>
+      <p>Même si les données ne sont pas « sensibles », il y a des <strong>obligations légales</strong>.</p>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q A2.3.a</span> Qui doit être informé d'une violation ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>L'<strong>autorité de contrôle</strong> : en France, la <strong>CNIL</strong>.</p>
+        <p>👉 Notification obligatoire dans un délai de <strong>72 heures</strong>.</p>
+        <div class="callout callout-tip">
+          <div class="callout-title">📌 Précision</div>
+          <p>Les personnes concernées doivent être informées <strong>uniquement</strong> si la violation présente un <strong>risque élevé</strong>. Ici Mme Siber estime le risque « mineur » → CNIL oui, utilisateurs non.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q A2.3.b</span> Dans quel document consigner la violation ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>Dans le <strong>registre des violations de données à caractère personnel</strong>.</p>
+        <p>Tenu par le responsable du traitement (Casterman) avec, pour chaque violation :</p>
+        <ul>
+          <li>la nature de la violation</li>
+          <li>les catégories et le nombre de personnes concernées</li>
+          <li>les conséquences probables</li>
+          <li>les mesures prises pour y remédier</li>
+        </ul>
+        <p>👉 Tenu <strong>même si la CNIL n'a pas été notifiée</strong>.</p>
+      </div></div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-title">🧠 Quiz éclair — Dossier A</div>
+      <p><strong>Quelle est la mesure la plus efficace pour récupérer ses données après un rançongiciel ?</strong></p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">Payer la rançon</button>
+        <button class="quiz-option" data-correct="true">Restaurer depuis une sauvegarde hors-ligne</button>
+        <button class="quiz-option" data-correct="false">Réinstaller Windows</button>
+        <button class="quiz-option" data-correct="false">Changer tous les mots de passe</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== DOSSIER B ========== -->
+  <section id="dossier-b" class="section" role="tabpanel">
+    <div class="section-header">
+      <h2><span class="icon">B</span> Sécurisation BDPro <span class="points-badge">26 pts</span></h2>
+      <p>Hash, triggers SQL, signature électronique, transfert sécurisé.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔐 Hash vs Chiffrement (ULTRA important)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>Hashage</th><th>Chiffrement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Sens</strong></td><td>À sens unique</td><td>Réversible</td></tr>
+            <tr><td><strong>Récup.</strong></td><td>Impossible</td><td>Possible avec clé</td></tr>
+            <tr><td><strong>Algos</strong></td><td>SHA-256, bcrypt, Argon2</td><td>AES, RSA</td></tr>
+            <tr><td><strong>Usage</strong></td><td>Mots de passe, intégrité</td><td>Données à relire</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-tip">
+        <div class="callout-title">💡 Pour un mot de passe : on HASH</div>
+        <p>On n'a <strong>jamais besoin de relire</strong> un mot de passe. À la connexion, on hash le mot saisi et on le compare au hash stocké.</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q B1.1.a</span> Pourquoi supprimer les mots de passe en clair de la BDD ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <ul>
+          <li>En cas de <strong>fuite</strong> de la BDD, tous les mots de passe seraient <strong>immédiatement exploitables</strong>.</li>
+          <li>De nombreux utilisateurs réutilisent leur mot de passe → effet domino sur d'autres comptes.</li>
+          <li>Un <strong>administrateur</strong> de la BDD pourrait lire les mots de passe et usurper l'identité.</li>
+          <li>Non-conformité aux <strong>bonnes pratiques</strong> (CNIL, ANSSI).</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q B1.1.b</span> Hash ou chiffrement ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Réponse : enregistrement de l'empreinte (hash).</strong></p>
+        <ul>
+          <li>Le hash est <strong>à sens unique</strong> : impossible de retrouver le mot de passe d'origine.</li>
+          <li>À la connexion, on hash le mot saisi et on compare au hash stocké → pas besoin de relire le mdp.</li>
+          <li>Le <strong>chiffrement</strong> est <strong>réversible</strong> : la clé doit être stockée, et si elle fuit, tous les mdp sont compromis.</li>
+        </ul>
+        <p>👉 Hash (avec sel + algo robuste type bcrypt/Argon2) = solution standard.</p>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3>🔄 Trigger SQL — Le déclencheur majUtilisateur</h3>
+      <p>Un <strong>trigger</strong> = bloc SQL exécuté <strong>automatiquement</strong> lors d'un événement (INSERT/UPDATE/DELETE).</p>
+      <p>Syntaxe : <code>BEFORE/AFTER {INSERT|UPDATE|DELETE} ON nomTable FOR EACH ROW</code></p>
+      <ul>
+        <li><code>OLD.champ</code> = ancienne valeur (avant modif)</li>
+        <li><code>NEW.champ</code> = nouvelle valeur (après modif)</li>
+      </ul>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q B2.1.a</span> Pourquoi HistoMotDePasse reste vide ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>Le code fait :</p>
+        <ol>
+          <li>INSERT dans HistoMotDePasse (l.9-10)</li>
+          <li>SELECT COUNT(*) (l.12-13)</li>
+          <li>DELETE du plus ancien (l.14-16)</li>
+        </ol>
+        <p><strong>Le problème :</strong> après l'INSERT, le code <strong>supprime systématiquement le plus ancien</strong>, peu importe le nombre. Le test <code>IF v_nb &gt; 5</code> est <strong>manquant</strong> !</p>
+        <p>👉 À chaque changement, on insère puis on supprime → la table reste vide.</p>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q B2.1.b</span> Corriger le trigger.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Ligne 14 :</strong> ajouter <code>IF v_nb &gt; 5 THEN</code> avant le DELETE, et <code>END IF</code> après.</p>
+        <pre><code><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">INTO</span> v_nb
+<span class="kw">FROM</span> HistoMotDePasse <span class="kw">WHERE</span> idUtilisateur = OLD.id;
+<span class="com">-- AJOUT :</span>
+<span class="kw">IF</span> (v_nb &gt; 5) <span class="kw">THEN</span>
+   <span class="kw">DELETE FROM</span> HistoMotDePasse <span class="kw">WHERE</span> idUtilisateur = OLD.id
+   <span class="kw">AND</span> dateHeureChangeMdp = (
+      <span class="kw">SELECT</span> <span class="fn">MIN</span>(dateHeureChangeMdp)
+      <span class="kw">FROM</span> HistoMotDePasse <span class="kw">WHERE</span> idUtilisateur = OLD.id);
+<span class="kw">END IF</span>;</code></pre>
+        <p><strong>Avant le ELSE :</strong> mettre à jour la date du mot de passe :</p>
+        <pre><code><span class="kw">SET</span> NEW.dateHeureMdpActuel = <span class="fn">SYSDATE</span>();</code></pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3>📄 Sécurisation des PDF — Signature GPG</h3>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q B3.1</span> Modifier la BDD pour gérer les PDF.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>Création d'une nouvelle table <strong>DocumentPDF</strong> :</p>
+        <pre><code><span class="kw">DocumentPDF</span> (idDoc, nomComplet, dateCreation,
+            cheminAcces, signatureGPG, estFinal,
+            idUtilisateur, isbn)
+   idDoc : clé primaire
+   idUtilisateur : clé étrangère → Utilisateur(id)
+   isbn : clé étrangère → BandeDessinee(isbn)</code></pre>
+        <p><strong>Justifications :</strong></p>
+        <ul>
+          <li>nomComplet, dateCreation, cheminAcces → explicitement demandés.</li>
+          <li>idUtilisateur + isbn → savoir qui a généré le PDF pour quelle BD.</li>
+          <li>signatureGPG → rempli pour la version finale.</li>
+          <li>estFinal (booléen) → savoir si un PDF final existe (interdire d'en générer un autre).</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q B3.2</span> Intérêt de la signature électronique GPG ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>La signature électronique garantit <strong>3 propriétés</strong> :</p>
+        <ul>
+          <li><strong>Intégrité</strong> : si une donnée du PDF est modifiée, la signature n'est plus valide.</li>
+          <li><strong>Authenticité</strong> : seul l'éditeur (clé privée GPG) peut produire cette signature.</li>
+          <li><strong>Non-répudiation</strong> : l'éditeur ne peut pas nier avoir envoyé ce fichier précis.</li>
+        </ul>
+        <p><strong>Pour Casterman :</strong> protection juridique en cas de litige.<br>
+        <strong>Pour l'imprimeur :</strong> certitude d'imprimer la bonne version.</p>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q B3.3</span> Solution de transfert pour un PDF de 2 Go ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>Solutions acceptables (à justifier sécurité ET volume) :</p>
+        <ul>
+          <li><strong>SFTP</strong> : protocole chiffré (SSH), supporte les gros fichiers, authentification forte.</li>
+          <li><strong>FTPS</strong> : FTP + TLS, équivalent.</li>
+          <li><strong>HTTPS via service interne</strong> (Nextcloud, ownCloud) avec chiffrement.</li>
+          <li><strong>VPN + partage de fichiers</strong> : tunnel chiffré entre Casterman et l'imprimeur.</li>
+        </ul>
+        <p><strong>À justifier :</strong></p>
+        <ul>
+          <li><strong>Sécurité</strong> = chiffrement de bout en bout (TLS/SSH).</li>
+          <li><strong>Volume</strong> = supportent plusieurs Go (vs courriel limité ~25 Mo).</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-title">🧠 Quiz éclair — Dossier B</div>
+      <p><strong>Pourquoi stocker un hash et pas un mot de passe chiffré ?</strong></p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">Le hash prend moins de place</button>
+        <button class="quiz-option" data-correct="true">Le hash est irréversible, le chiffrement réversible</button>
+        <button class="quiz-option" data-correct="false">Le chiffrement est interdit par le RGPD</button>
+        <button class="quiz-option" data-correct="false">MySQL ne supporte pas le chiffrement</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== DOSSIER C ========== -->
+  <section id="dossier-c" class="section" role="tabpanel">
+    <div class="section-header">
+      <h2><span class="icon">C</span> Droits &amp; Logs <span class="points-badge">23 pts</span></h2>
+      <p>POO Java (méthode possedeDroit), tests unitaires, SQL avancé.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧭 Le modèle objet</h3>
+      <pre><code>Utilisateur ──*── 1 Fonction ──*── * Droit
+                                      ├─ nomOperation
+                                      └─ nomTableBdd</code></pre>
+      <p><strong>Logique :</strong> Un user a UNE fonction. Cette fonction a une LISTE de droits. Chaque droit = couple (table, opération).</p>
+      <p>👉 Pour vérifier un droit : on parcourt la liste des droits de la fonction.</p>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q C1.1</span> Expliquer les cas testés par UtilisateurTest.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>L'utilisateur testé est <strong>Assistant d'édition</strong> avec uniquement <strong>select</strong> sur 4 tables (BandeDessinee, Auteur, Realise, Categorie).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Test</th><th>Appel</th><th>Attendu</th><th>Cas testé</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>("Utilisateur", "select")</td><td>false</td><td>Table <strong>NON autorisée</strong></td></tr>
+              <tr><td><strong>2</strong></td><td>("Categorie", "select")</td><td>true</td><td>Table <strong>ET</strong> opération <strong>OK</strong></td></tr>
+              <tr><td><strong>3</strong></td><td>("Categorie", "update")</td><td>false</td><td>Table OK mais opération <strong>NON OK</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>👉 Les 3 tests couvrent les <strong>3 scénarios essentiels</strong>.</p>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q C1.2 ⭐</span> Écrire la méthode possedeDroit.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Pseudo-code :</strong></p>
+        <pre><code>Pour chaque droit dans laFonction.getLesDroits() :
+   SI table = uneTable ET opération = uneOperation
+   ALORS retourner true
+Fin pour
+Retourner false</code></pre>
+        <p><strong>Code Java :</strong></p>
+        <pre><code><span class="kw">public boolean</span> <span class="fn">possedeDroit</span>(<span class="ty">String</span> uneTable,
+                            <span class="ty">String</span> uneOperation) {
+   <span class="com">// Parcours des droits de la fonction</span>
+   <span class="kw">for</span> (Droit unDroit : <span class="kw">this</span>.laFonction.<span class="fn">getLesDroits</span>()) {
+      <span class="kw">if</span> (unDroit.<span class="fn">getNomTableBdd</span>().<span class="fn">equals</span>(uneTable)
+       &amp;&amp; unDroit.<span class="fn">getNomOperation</span>().<span class="fn">equals</span>(uneOperation)) {
+         <span class="kw">return true</span>;
+      }
+   }
+   <span class="kw">return false</span>;
+}</code></pre>
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Pièges classiques</div>
+          <ul>
+            <li><code>==</code> au lieu de <code>.equals()</code> sur les String → INTERDIT en Java.</li>
+            <li>Oublier le <code>return false</code> final → la méthode ne compile pas.</li>
+            <li>Mettre <code>return false</code> dans la boucle → on sort dès le 1er droit (bug).</li>
+          </ul>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3>📝 Logs des opérations</h3>
+      <p>Chaque action est enregistrée via <code>creerEnregLog</code>. On veut ajouter l'<strong>adresse IP</strong>.</p>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q C2.1</span> Compléter creerEnregLog avec l'adresse IP.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Ligne 6 (Javadoc) :</strong> ajouter le @param.</p>
+        <pre><code><span class="com">* @param adresseIP l'adresse IP de l'équipement</span></code></pre>
+        <p><strong>Ligne 7 (signature) :</strong> ajouter le paramètre.</p>
+        <pre><code><span class="kw">public void</span> <span class="fn">creerEnregLog</span>(<span class="ty">Utilisateur</span> util,
+       <span class="ty">Droit</span> droit, <span class="ty">DateTime</span> date,
+       <span class="ty">String</span> adresseIP) {</code></pre>
+        <p><strong>Ligne 13-14 :</strong> ajouter l'IP dans le message.</p>
+        <pre><code>messageLog += <span class="str">";ip:"</span> + adresseIP;</code></pre>
+        <div class="callout callout-tip">
+          <div class="callout-title">💡 Bonnes pratiques</div>
+          <ul>
+            <li>Mise à jour de la <strong>Javadoc</strong>.</li>
+            <li>Nom de paramètre <strong>explicite</strong>.</li>
+            <li>Format <strong>cohérent</strong> avec le reste.</li>
+          </ul>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3>🔍 Requêtes SQL sur la table Log</h3>
+      <p>Structure : <code>id, idUtilisateur, operation, nomTable, dateHeure</code></p>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q C2.2</span> Nombre de DELETE des 30 dernières min.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <pre><code><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> Log
+<span class="kw">WHERE</span> operation = <span class="str">"delete"</span>
+  <span class="kw">AND</span> <span class="fn">datestampdiff</span>(MINUTE,
+              dateHeure, <span class="fn">sysdate</span>()) &lt;= 30;</code></pre>
+        <p><strong>Variante :</strong></p>
+        <pre><code><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> Log
+<span class="kw">WHERE</span> operation = <span class="str">"delete"</span>
+  <span class="kw">AND</span> dateHeure &gt;= <span class="fn">DATE_SUB</span>(<span class="fn">sysdate</span>(),
+                          <span class="kw">INTERVAL</span> 30 <span class="kw">MINUTE</span>);</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q C2.3.a</span> Pourquoi la requête du collègue est fausse ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p>Problèmes :</p>
+        <ul>
+          <li><strong>Pas de GROUP BY</strong> : renvoie une ligne par insertion, pas un comptage par utilisateur.</li>
+          <li><strong>Pas de COUNT</strong> : ne donne pas le nombre d'ajouts par utilisateur.</li>
+          <li><strong>Pas de filtre &gt; 5</strong> : la condition "plus de 5 ajouts" n'est pas implémentée (manque HAVING).</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q C2.3.b</span> Corriger la requête.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <pre><code><span class="kw">SELECT</span> idUtilisateur, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> nbAjouts
+<span class="kw">FROM</span> Log
+<span class="kw">WHERE</span> nomTable = <span class="str">"BandeDessinee"</span>
+  <span class="kw">AND</span> operation = <span class="str">"insert"</span>
+  <span class="kw">AND</span> dateHeure &gt;= <span class="fn">concat</span>(
+       <span class="fn">current_date</span>(), <span class="str">" 08:00:00"</span>)
+<span class="kw">GROUP BY</span> idUtilisateur
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt; 5;</code></pre>
+        <div class="callout callout-tip">
+          <div class="callout-title">💡 WHERE vs HAVING</div>
+          <p><strong>WHERE</strong> filtre les <strong>lignes</strong> avant le groupement.<br>
+          <strong>HAVING</strong> filtre les <strong>groupes</strong> après le GROUP BY (utilise COUNT, SUM...).</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-title">🧠 Quiz éclair — Dossier C</div>
+      <p><strong>Dans une boucle for-each Java, où placer return true et return false ?</strong></p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">return true à la fin, return false dans la boucle</button>
+        <button class="quiz-option" data-correct="true">return true dans la boucle, return false à la fin</button>
+        <button class="quiz-option" data-correct="false">Les deux dans la boucle</button>
+        <button class="quiz-option" data-correct="false">Les deux à la fin avec un if</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== DOSSIER D ========== -->
+  <section id="dossier-d" class="section" role="tabpanel">
+    <div class="section-header">
+      <h2><span class="icon">D</span> API REST <span class="points-badge">16 pts</span></h2>
+      <p>API REST sécurisée, codes HTTP, sécurité des commandes en ligne.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌐 Verbes HTTP et codes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Verbe</th><th>SQL</th><th>Code succès</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GET</strong></td><td>SELECT</td><td>200 OK</td></tr>
+            <tr><td><strong>POST</strong></td><td>INSERT</td><td>201 Created</td></tr>
+            <tr><td><strong>PUT</strong></td><td>UPDATE</td><td>200 OK</td></tr>
+            <tr><td><strong>DELETE</strong></td><td>DELETE</td><td>204 No Content</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Sens</th></tr></thead>
+          <tbody>
+            <tr><td><strong>200</strong></td><td>OK</td></tr>
+            <tr><td><strong>201</strong></td><td>Created</td></tr>
+            <tr><td><strong>204</strong></td><td>No Content</td></tr>
+            <tr><td><strong>400</strong></td><td>Bad Request</td></tr>
+            <tr><td><strong>401</strong></td><td>Unauthorized (non authentifié)</td></tr>
+            <tr><td><strong>403</strong></td><td>Forbidden (pas autorisé)</td></tr>
+            <tr><td><strong>404</strong></td><td>Not Found</td></tr>
+            <tr><td><strong>500</strong></td><td>Internal Server Error</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q D1.1</span> Pourquoi DELETE et PUT sont dangereuses ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <ul>
+          <li><strong>DELETE</strong> = suppression. Mal utilisée → perte de données <strong>irréversible</strong>.</li>
+          <li><strong>PUT</strong> = modification. Remplace des valeurs existantes → atteinte directe à l'<strong>intégrité</strong>.</li>
+        </ul>
+        <p>À l'inverse :</p>
+        <ul>
+          <li><strong>GET</strong> ne modifie rien (impact = confidentialité).</li>
+          <li><strong>POST</strong> ajoute (moins critique).</li>
+        </ul>
+        <p>👉 Ces opérations doivent être <strong>strictement contrôlées</strong> (authentification + autorisation).</p>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q D1.2 ⭐</span> Modifier la méthode delete.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Logique :</strong></p>
+        <ol>
+          <li>Récupérer idUtilisateur depuis $champs.</li>
+          <li>Appeler <code>autoriseAction()</code>.</li>
+          <li>Si OK → DELETE + 204.</li>
+          <li>Sinon → 403 (Forbidden).</li>
+        </ol>
+        <pre><code><span class="kw">public function</span> <span class="fn">delete</span>(<span class="ty">string</span> $table,
+                       <span class="ty">array</span> $champs): <span class="ty">void</span> {
+   <span class="com">// Vérification des droits</span>
+   <span class="kw">if</span> ($this-&gt;accessBdd-&gt;<span class="fn">autoriseAction</span>(
+         $champs[<span class="str">'idUtilisateur'</span>],
+         <span class="str">'delete'</span>, $table)) {
+      <span class="com">// Autorisé → on exécute</span>
+      $result = $this-&gt;accessBdd-&gt;<span class="fn">delete</span>(
+                  $table, $champs);
+      $this-&gt;<span class="fn">reponse</span>(204, $result);
+   } <span class="kw">else</span> {
+      <span class="com">// Non autorisé → 403</span>
+      $this-&gt;<span class="fn">reponse</span>(403, []);
+   }
+}</code></pre>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q D2.1</span> Pourquoi une API REST séparée pour le catalogue public ?</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Principe : séparation des responsabilités</strong> (moindre privilège).</p>
+        <ul>
+          <li>L'API existante est protégée et donne accès à <strong>toutes</strong> les données (sensibles + publiques).</li>
+          <li>Ouvrir cette API au public élargirait la <strong>surface d'attaque</strong> sur des données sensibles.</li>
+          <li>Une <strong>nouvelle API dédiée</strong> ne donne accès qu'aux données nécessaires (catalogue) → impossible d'atteindre les contrats, utilisateurs, etc.</li>
+          <li>En cas de faille sur l'API publique, les données sensibles restent <strong>cloisonnées</strong>.</li>
+        </ul>
+        <p>👉 <strong>Défense en profondeur</strong> + <strong>moindre privilège</strong>.</p>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3>🔑 Mot de passe oublié</h3>
+      <p>Procédure actuelle : adresse mail → envoi du mdp + identifiant par email.</p>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q D3.1.a</span> Deux problèmes de sécurité.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Problème 1 — Mot de passe envoyé en clair par email</strong></p>
+        <ul>
+          <li>L'email circule en clair (sauf TLS bout en bout).</li>
+          <li>Le mdp reste dans la boîte mail (compromis si piratée).</li>
+        </ul>
+        <p><strong>Problème 2 — Identifiant + mdp dans le même mail</strong></p>
+        <ul>
+          <li>Si le mail est intercepté, l'attaquant a <strong>tout</strong> pour se connecter.</li>
+        </ul>
+        <p><strong>Bonus — N'importe qui peut demander une réinitialisation</strong></p>
+        <ul>
+          <li>Possibilité de <strong>spam</strong> (DoS) ou de tester des adresses mail.</li>
+          <li>Pas de mécanisme pour confirmer que c'est bien le titulaire.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-question">
+        <div class="qa-question-text"><span class="q-tag">Q D3.1.b</span> Mode opératoire sécurisé.</div>
+        <div class="qa-toggle">+</div>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-content">
+        <p><strong>Lien à usage unique avec jeton temporaire :</strong></p>
+        <ol>
+          <li>Le commerçant saisit son email.</li>
+          <li>Le système génère un <strong>jeton aléatoire</strong> à durée limitée (30 min - 1h).</li>
+          <li>Le jeton est stocké en BDD côté serveur.</li>
+          <li>Email envoyé avec un <strong>lien</strong> (ex: <code>https://site.com/reset?token=xyz</code>).</li>
+          <li>Au clic : vérification de la validité du jeton.</li>
+          <li>Le commerçant <strong>choisit lui-même</strong> son nouveau mdp.</li>
+          <li>Le jeton est invalidé après usage.</li>
+        </ol>
+        <p><strong>Avantages :</strong></p>
+        <ul>
+          <li>Aucun mdp envoyé par email.</li>
+          <li>Lien à usage unique et expirant.</li>
+          <li>L'utilisateur choisit son mdp.</li>
+          <li>Bonus : <strong>MFA</strong> (code SMS/app) pour confirmer l'identité.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-title">🧠 Quiz éclair — Dossier D</div>
+      <p><strong>Code HTTP pour un utilisateur authentifié sans droits ?</strong></p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">401 Unauthorized</button>
+        <button class="quiz-option" data-correct="true">403 Forbidden</button>
+        <button class="quiz-option" data-correct="false">404 Not Found</button>
+        <button class="quiz-option" data-correct="false">500 Internal Server Error</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ========== MEMO FINAL ========== -->
+  <section id="memo" class="section" role="tabpanel">
+    <div class="section-header">
+      <h2><span class="icon">★</span> Mémo final</h2>
+      <p>À relire 1h avant l'épreuve.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔐 Mots-clés sécurité</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mot-clé</th><th>Quand l'utiliser</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Confidentialité</strong></td><td>Accès réservé aux autorisés</td></tr>
+            <tr><td><strong>Intégrité</strong></td><td>Donnée non altérée</td></tr>
+            <tr><td><strong>Disponibilité</strong></td><td>Service accessible</td></tr>
+            <tr><td><strong>Authentification</strong></td><td>Qui es-tu ?</td></tr>
+            <tr><td><strong>Autorisation</strong></td><td>Que peux-tu faire ?</td></tr>
+            <tr><td><strong>Traçabilité</strong></td><td>Logs des actions</td></tr>
+            <tr><td><strong>Non-répudiation</strong></td><td>Impossible de nier</td></tr>
+            <tr><td><strong>Défense en profondeur</strong></td><td>Plusieurs couches</td></tr>
+            <tr><td><strong>Moindre privilège</strong></td><td>Droits strictement nécessaires</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>⚙️ Sécurité par type de données</h3>
+      <ul>
+        <li><strong>Mots de passe</strong> → hashage (bcrypt, Argon2, SHA-256 + sel)</li>
+        <li><strong>Données à relire</strong> → chiffrement (AES, RSA)</li>
+        <li><strong>Intégrité fichier</strong> → empreinte + signature GPG</li>
+        <li><strong>Communications</strong> → TLS/SSL (HTTPS, SFTP, FTPS)</li>
+        <li><strong>Auth renforcée</strong> → MFA, biométrie, clés SSH</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>📋 RGPD — Les essentiels</h3>
+      <ul>
+        <li><strong>DPO</strong> obligatoire pour certaines structures.</li>
+        <li><strong>Registre des traitements</strong> obligatoire.</li>
+        <li><strong>Registre des violations</strong> obligatoire.</li>
+        <li>Notification <strong>CNIL sous 72h</strong> en cas de violation.</li>
+        <li>Notification aux personnes <strong>si risque élevé</strong>.</li>
+        <li>Sanctions : jusqu'à <strong>20 M€ ou 4% du CA</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎯 Réflexes le jour J</h3>
+      <ol>
+        <li><strong>Lis le contexte</strong> entier avant de commencer.</li>
+        <li>Repère les mots-clés (justifier, expliquer, écrire, modifier).</li>
+        <li>« Justifier » ≠ « Citer » → POURQUOI obligatoire.</li>
+        <li>Sur le code : <strong>pseudo-code d'abord</strong>.</li>
+        <li>Schéma type : Problème → Conséquences → Solution.</li>
+        <li>Gère ton temps : ~3 min par point.</li>
+        <li><strong>Relis-toi</strong> les 10 dernières minutes.</li>
+      </ol>
+    </div>
+
+    <div class="key-points">
+      <h3>🚀 Tu es prêt(e) !</h3>
+      <p>L'épreuve récompense la <strong>rigueur</strong>, le <strong>vocabulaire précis</strong>, et la capacité à <strong>justifier</strong>. Tu n'as pas besoin de tout savoir : tu dois savoir <strong>réfléchir et structurer</strong>.</p>
+      <p>Pour ce soir :</p>
+      <ul>
+        <li>Ne révise pas trop tard (le sommeil consolide la mémoire).</li>
+        <li>Mange équilibré, hydrate-toi bien demain.</li>
+        <li>Arrive en avance, respire calmement.</li>
+        <li>Si tu sèches → passe à la suivante et reviens-y.</li>
+      </ul>
+      <p><strong>Bonne chance pour demain ! 🍀</strong></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>📚 Révision BTS SIO SLAM — U7 Cybersécurité — Session 2025</p>
+    <p>Construit avec <span class="heart">♥</span> pour t'aider à cartonner</p>
+  </footer>
+
+</div>
+
+<button class="scroll-top" id="scrollTop" aria-label="Retour en haut">↑</button>
+
+<script>
+(function() {
+  'use strict';
+
+  // Navigation par onglets
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.section');
+  const navWrapper = document.querySelector('.nav-wrapper');
+
+  function switchTab(targetId, button) {
+    tabs.forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    sections.forEach(s => s.classList.remove('active'));
+    button.classList.add('active');
+    button.setAttribute('aria-selected', 'true');
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.classList.add('active');
+      // Scroll en douceur vers le haut du contenu (sous la nav)
+      const top = navWrapper ? navWrapper.offsetTop + navWrapper.offsetHeight : 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Sur mobile : centre l'onglet actif dans la nav scrollable
+      try {
+        button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      } catch (e) { /* fallback silencieux */ }
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => switchTab(tab.dataset.target, tab));
+  });
+
+  // Q&A pliables (délégation pour perf)
+  document.querySelectorAll('.qa-question').forEach(q => {
+    q.addEventListener('click', () => {
+      q.parentElement.classList.toggle('open');
+    });
+  });
+
+  // Quiz interactif
+  document.querySelectorAll('.quiz').forEach(quiz => {
+    const options = quiz.querySelectorAll('.quiz-option');
+    const feedback = quiz.querySelector('.quiz-feedback');
+
+    options.forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (opt.disabled) return;
+        const isCorrect = opt.dataset.correct === 'true';
+        options.forEach(o => {
+          o.disabled = true;
+          if (o.dataset.correct === 'true') o.classList.add('correct');
+          else if (o === opt && !isCorrect) o.classList.add('wrong');
+        });
+        feedback.classList.add('show');
+        feedback.style.color = isCorrect ? 'var(--accent)' : 'var(--accent-2)';
+        feedback.innerHTML = isCorrect
+          ? '✅ <strong>Bravo !</strong> Bonne réponse.'
+          : '❌ <strong>Pas tout à fait.</strong> La bonne réponse est en vert.';
+      });
+    });
+  });
+
+  // Bouton scroll-to-top
+  const scrollTopBtn = document.getElementById('scrollTop');
+  let scrollTicking = false;
+
+  function checkScroll() {
+    if (window.scrollY > 400) {
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+    scrollTicking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      requestAnimationFrame(checkScroll);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Empêche le double-tap zoom sur les boutons sur iOS
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('touchend', (e) => {
+      // Le navigateur déclenchera quand même le click, mais pas le zoom
+    }, { passive: true });
+  });
+})();
+</script>
+
+</body>
+</html>
